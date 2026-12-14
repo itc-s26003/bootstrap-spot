@@ -1,0 +1,112 @@
+:root {
+  --main-color: #1E3A8A;   
+  --bg-color: #fff8f0;
+  --text-color: #222222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  line-height: 1.8;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.site-header,
+.site-footer {
+  background-color: var(--main-color);
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+}
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 6vw, 2.2rem); /* 画面が狭いほど小さく */
+}
+.site-header p {
+  margin: 4px 0 0;
+}
+
+/* ★⑦ 穴埋め：ヘッダーに背景画像（images/cover.webp）を設定してみよう
+   ここは自分で書く！ ヒントは教科書 p.277（7-2「CSSで装飾しよう」） */
+.site-header {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url(images/ikopa.png);
+  background-size: cover;
+  background-position: center;
+  padding: 80px 16px;
+  text-align: center;
+  color: #ADFF2F;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.container {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+h2 {
+  border-left: 6px solid var(--main-color);
+  padding-left: 10px;
+}
+
+/* ===== 場所の表 ===== */
+.info {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+.info th,
+.info td {
+  border-bottom: 1px solid #e5d5c5;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.info th {
+  white-space: nowrap;
+}
+
+/* ===== 埋め込み（iframe）をレスポンシブにする ===== */
+/* ★⑧ width="600" のままだと、スマホで画面からはみ出す。幅は 100%、高さは比率で決める */
+.map iframe,
+.video iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.map iframe {
+  aspect-ratio: 4 / 3;
+}
+.video iframe {
+  aspect-ratio: 16 / 9;
+}
+
+.note {
+  font-size: 0.85em;
+  color: #666666;
+}
+
+/* ===== お問い合わせフォーム ===== */
+.mail {
+  margin-top: 24px;
+}
+
+/* ===== PC（幅 800px 以上）では、表と地図を横並びに ===== */
+@media (min-width: 800px) {
+  .location {
+    display: flex;
+    gap: 4%;
+    align-items: flex-start;
+  }
+  .info {
+    width: 32%;
+  }
+  .map {
+    width: 64%;
+  }
+}
